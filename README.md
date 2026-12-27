@@ -7,6 +7,7 @@ Projeto particular que restaura fotos antigas, do tempo das câmeras de filme, p
 ## Fluxos
 
 1. [Cadastro e login](#fluxo-1-cadastro-e-login)
+2. [Do envio à entrega das fotos](#fluxo-2-do-envio-à-entrega-das-fotos)
 
 ### Quem participa
 
@@ -49,3 +50,43 @@ flowchart TD
 - Quem tocou em "Enviar fotos" segue direto para o envio depois de criar a conta ou entrar.
 - A pessoa pode trocar entre WhatsApp e e-mail quando quiser. A troca vale também para os pedidos ainda não entregues.
 - A tela de entrada é a mesma para todos. A conta do responsável abre o painel, e as demais abrem Minha conta.
+
+### Fluxo 2: do envio à entrega das fotos
+
+```mermaid
+sequenceDiagram
+    actor P as Pessoa
+    participant S as Site
+    participant D as Google Drive
+    actor R as Responsável
+    P->>S: Anexa uma ou mais fotos e um recado opcional
+    P->>S: Autoriza o uso e confirma o envio
+    S->>S: Cria 1 pedido com ID e data
+    S->>D: Guarda as fotos na pasta do pedido
+    S->>S: Calcula a vez na fila
+    S-->>P: Mostra o ID e a vez, também em Minha conta
+    S-->>R: Mostra o pedido novo no painel
+    R->>S: Marca como Restaurando
+    R->>D: Abre a pasta e restaura as fotos
+    R->>P: Devolve as fotos por WhatsApp ou e-mail
+    R->>S: Marca como Entregue
+    S->>S: A fila anda uma posição
+    S-->>P: Libera o download em Minha conta
+```
+
+**Regras**
+
+- Todas as fotos confirmadas juntas formam **um único pedido**.
+- O ID é sequencial, com 4 dígitos. A pasta no Drive usa ID e data de envio: `0013_2026-12-27`.
+- A fila segue a **ordem de chegada**. A vez é a quantidade de pedidos em aberto na frente, mais um. Pedidos em aberto são os que estão "Na fila" ou "Restaurando".
+- Formatos aceitos: JPG, PNG, WEBP e BMP.
+- Também é possível consultar a vez só com o número do pedido, sem entrar na conta. Essa consulta não mostra o nome da pessoa.
+
+**Situações do pedido**
+
+| Situação | O que significa | Próxima situação |
+|---|---|---|
+| Na fila | Fotos recebidas, aguardando a vez | Restaurando ou Cancelado |
+| Restaurando | O responsável começou o trabalho | Entregue |
+| Entregue | Fotos devolvidas e disponíveis para baixar | Nenhuma |
+| Cancelado | A pessoa cancelou enquanto estava na fila. As fotos são apagadas | Nenhuma |
