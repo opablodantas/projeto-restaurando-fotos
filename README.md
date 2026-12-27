@@ -8,6 +8,9 @@ Projeto particular que restaura fotos antigas, do tempo das câmeras de filme, p
 
 1. [Cadastro e login](#fluxo-1-cadastro-e-login)
 2. [Do envio à entrega das fotos](#fluxo-2-do-envio-à-entrega-das-fotos)
+3. [Doação](#fluxo-3-doação)
+
+O que ainda falta definir está em [Decisões em aberto](#decisões-em-aberto).
 
 ### Quem participa
 
@@ -90,3 +93,38 @@ sequenceDiagram
 | Restaurando | O responsável começou o trabalho | Entregue |
 | Entregue | Fotos devolvidas e disponíveis para baixar | Nenhuma |
 | Cancelado | A pessoa cancelou enquanto estava na fila. As fotos são apagadas | Nenhuma |
+
+### Fluxo 3: doação
+
+```mermaid
+sequenceDiagram
+    actor P as Pessoa
+    participant S as Site
+    actor R as Responsável
+    P->>S: Toca em Apoiar o projeto
+    P->>S: Escolhe ou escreve qualquer valor
+    S-->>P: Mostra o Pix com o valor escolhido
+    P->>P: Paga no aplicativo do banco
+    P->>S: Toca em Já fiz o Pix
+    S->>S: Registra a doação como A conferir
+    S-->>P: Mostra o agradecimento
+    S-->>R: Mostra a doação no painel
+    R->>R: Confere o Pix no extrato
+    R->>S: Confirma a doação
+    S->>S: Soma no total e no histórico de quem doou
+```
+
+**Regras**
+
+- A doação é opcional e **não muda o lugar na fila**.
+- É possível doar sem conta e sem enviar fotos. Sem nome, a doação aparece como anônima.
+- A doação feita logo após um envio fica ligada àquele pedido.
+- O total doado soma apenas as doações **confirmadas**. As demais aparecem como "A conferir".
+
+### Decisões em aberto
+
+- [ ] Entrar com senha ou com um código enviado por e-mail, mais simples para o público idoso.
+- [ ] Confirmar o e-mail ou o WhatsApp no cadastro, para as fotos não irem para a pessoa errada.
+- [ ] Como a pessoa exclui a conta e as fotos (LGPD).
+- [ ] Limite de fotos por pedido, conforme o custo da restauração.
+- [ ] O que fazer quando o envio para o Google Drive falhar.
